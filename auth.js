@@ -1,12 +1,8 @@
-// =========================================================
-// File: auth.js (Modul Sistem - Logika Backend)
-// =========================================================
 function cekLogin(username) {
     return username.toLowerCase() === 'admin';
 }
 
 function generateKeyCallback(username, callback) {
-    // Simulasi delay 1 detik
     setTimeout(() => {
         const key = `KEY-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
         callback(null, key); 
@@ -15,7 +11,6 @@ function generateKeyCallback(username, callback) {
 
 function tampilkanLaporanPromise(key) {
     return new Promise((resolve, reject) => {
-        // Simulasi delay 1.5 detik
         setTimeout(() => {
             if (key.startsWith('KEY-')) {
                 const penghasilan = Math.floor(Math.random() * 50000000);
@@ -31,5 +26,4 @@ function tampilkanLaporanPromise(key) {
     });
 }
 
-// Ekspor semua fungsi
 export { cekLogin, generateKeyCallback, tampilkanLaporanPromise };

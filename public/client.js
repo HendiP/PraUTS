@@ -1,6 +1,3 @@
-// =========================================================
-// File: public/client.js (Client-Side JS)
-// =========================================================
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('loginBtn').addEventListener('click', handleLogin);
 });
@@ -25,8 +22,7 @@ async function handleLogin() {
 
         if (data.success) {
             displayMessage('Proses Selesai! Menampilkan Laporan dari Server...', 'blue');
-            
-            // Menampilkan hasil yang dikirim dari server setelah proses Callback dan Promise selesai
+
             const reportText = `${data.message}\nKey Tergenerate: ${data.laporan.key}\nTotal Penghasilan Admin: ${data.laporan.penghasilan}`;
             displayResult(reportText);
 
@@ -41,11 +37,9 @@ async function handleLogin() {
     }
 }
 
-// --- Utility Functions ---
 function displayMessage(msg, color) {
     const msgElement = document.getElementById('message');
     msgElement.innerHTML = `Status: <strong>${msg}</strong>`;
-    // ... (Logika warna yang sama seperti sebelumnya)
     msgElement.style.backgroundColor = color === 'blue' ? '#e5f3ff' : (color === 'red' ? '#fbe9e9' : '#eee');
     msgElement.style.color = color === 'blue' ? '#3498db' : (color === 'red' ? '#e74c3c' : '#333');
 }

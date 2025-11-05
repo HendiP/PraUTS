@@ -1,16 +1,9 @@
-// =========================================================
-// File: main.js
-// Deskripsi: Logika utama halaman login (UI Handler)
-// =========================================================
-
-// Impor fungsi dari Modul Sistem auth.js
 import { cekLogin, generateKeyCallback, tampilkanLaporanPromise } from './auth.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('loginBtn').addEventListener('click', handleLogin);
 });
 
-// --- Utility Functions ---
 function displayMessage(msg, color = 'black') {
     const msgElement = document.getElementById('message');
     msgElement.innerHTML = `Status: <strong>${msg}</strong>`;
@@ -22,20 +15,16 @@ function displayResult(res) {
     document.getElementById('result').innerHTML = res;
 }
 
-// --- Main Login Handler ---
 function handleLogin() {
     const usernameInput = document.getElementById('username').value.trim();
-    const passwordInput = document.getElementById('password').value.trim(); // Password diambil, tapi tidak divalidasi
+    const passwordInput = document.getElementById('password').value.trim();
     
     displayResult('');
     displayMessage('Memproses otentikasi...', 'gray');
 
-    // 1. Pengecekan Login Awal (Sinkron)
-    // Walaupun ada input password, validasi hanya berdasarkan username 'admin'
     if (cekLogin(usernameInput)) {
         displayMessage('Login berhasil! Melanjutkan proses buat key (Callback)...', 'green');
         
-        // --- PROSES 1: Penerapan Callback (Buat Key) ---
         generateKeyCallback(usernameInput, (error, key) => {
             if (error) {
                 displayMessage(`Gagal buat key: ${error.message}`, 'red');
@@ -44,7 +33,6 @@ function handleLogin() {
             
             displayMessage('Key tergenerate! Melanjutkan ke Laporan (Promise)...', 'orange');
             
-            // --- PROSES 2: Penerapan Promise (Tampilkan Laporan) ---
             tampilkanLaporanPromise(key)
                 .then(laporan => {
                     displayMessage('SEMUA PROSES ASINKRON SELESAI SUKSES!', 'blue');
